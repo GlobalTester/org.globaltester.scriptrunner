@@ -22,3 +22,4 @@ Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Bundle-ActivationPolicy: lazy
 Export-Package: org.globaltester.scriptrunner.ui,
  org.globaltester.scriptrunner.ui.commands
+Automatic-Module-Name: org.globaltester.scriptrunner.ui
