@@ -272,4 +272,9 @@ public class ScshScope extends ImporterTopLevel implements GPRuntime {
 		return null;
 	}
 
+	@Override
+	public java.io.InputStream openFileResource(String resource)
+	{
+		return null;
+	}
 }
