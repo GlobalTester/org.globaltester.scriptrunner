@@ -1,6 +1,8 @@
 package org.globaltester.scriptrunner;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import java.io.PrintStream;
 import java.lang.reflect.InvocationTargetException;
 
@@ -275,6 +277,17 @@ public class ScshScope extends ImporterTopLevel implements GPRuntime {
 	@Override
 	public java.io.InputStream openFileResource(String resource)
 	{
+		if (resource == null) {
+			TestLogger.error("No file resource name given (null)");
+			return null;
+		}
+		File file = new File(resource);
+		try {
+			return new FileInputStream(file);
+		} catch (FileNotFoundException e) {
+			e.printStackTrace();
+			TestLogger.error(e);
+		}
 		return null;
 	}
 }
