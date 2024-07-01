@@ -1,5 +1,6 @@
 package org.globaltester.scriptrunner;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -42,14 +43,14 @@ public class RunTests {
 
 		try {
 			executors.add((TestExecutor) testrunnerBundle
-					.loadClass("org.globaltester.testrunner.ui.TestSetExecutor").newInstance());
-		} catch (NullPointerException | InstantiationException | IllegalAccessException | ClassNotFoundException e) {
+					.loadClass("org.globaltester.testrunner.ui.TestSetExecutor").getDeclaredConstructor().newInstance());
+		} catch (NullPointerException | InstantiationException | IllegalAccessException | ClassNotFoundException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
 			// Do nothing, this solution is to be replaced by using a service based approach
 		}
 		try {
 			executors.add((TestExecutor) testrunnerBundle
-					.loadClass("org.globaltester.testrunner.ui.TestCampaignExecutor").newInstance());
-		} catch (NullPointerException | InstantiationException | IllegalAccessException | ClassNotFoundException e) {
+					.loadClass("org.globaltester.testrunner.ui.TestCampaignExecutor").getDeclaredConstructor().newInstance());
+		} catch (NullPointerException | InstantiationException | IllegalAccessException | ClassNotFoundException | IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
 			// Do nothing, this solution is to be replaced by using a service based approach
 		}
 		return executors.toArray(new TestExecutor[executors.size()]);
