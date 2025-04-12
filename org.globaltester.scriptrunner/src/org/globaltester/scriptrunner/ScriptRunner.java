@@ -145,9 +145,8 @@ public class ScriptRunner implements FileEvaluator {
 	public Object exec(String command, String sourceName, int lineNumber) throws JavaScriptException {
 
 		if (!context.stringIsCompilableUnit(command)) {
-			System.out.println("Error: Command is not compilable unit!");
-			System.out.println("Command: " + command);
-			return null;
+			String error = "Command is not compilable unit!\nSource: " + sourceName + ":" + lineNumber + "\nCommand: " + command;
+			throw new IllegalArgumentException(error);
 		}
 			
 		Object result = context.evaluateString(scope, command, sourceName, lineNumber, null);
